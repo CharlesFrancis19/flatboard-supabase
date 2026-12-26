@@ -268,3 +268,16 @@ alter publication supabase_realtime add table public.expenses;
 --   ('11111111-1111-1111-1111-111111111111', 'Vacuum the lounge', 7),
 --   ('11111111-1111-1111-1111-111111111111', 'Clean the bathroom', 7),
 --   ('11111111-1111-1111-1111-111111111111', 'Take out the bins', 3);
+
+-- ----------------------------------------------------------------------------
+-- Role grants (required: tables created outside the dashboard's default
+-- privileges are not automatically visible to the API roles. RLS above still
+-- decides which rows each role can actually see.)
+-- ----------------------------------------------------------------------------
+
+grant usage on schema public to anon, authenticated, service_role;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+grant select on all tables in schema public to anon;
+grant all on all tables in schema public to service_role;
+alter default privileges in schema public grant select, insert, update, delete on tables to authenticated;
+alter default privileges in schema public grant select on tables to anon;
