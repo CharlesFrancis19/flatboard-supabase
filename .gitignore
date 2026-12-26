@@ -5,3 +5,4 @@ dist/
 .gh-sync-state.json
 *.local
 .DS_Store
+*.tsbuildinfo
